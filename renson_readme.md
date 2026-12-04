@@ -21,7 +21,7 @@ timing. The DRAM SKU fuse is no longer used or programmed. Yocto configuration
 may still supply product-specific Linux device trees and FIT configurations.
 
 - Shared target: `CONFIG_TARGET_IMX91_9X9_FLUX`
-- Shared U-Boot device tree: `arch/arm/dts/imx91-9x9-flux.dts`
+- Shared U-Boot device tree: `arch/arm/dts/imx91-9x9-renson.dts`
 - Shared environment: `board/freescale/imx91_flux/imx91_flux.env`
 - FIT configuration: set `fit_conf` in the manufacturing environment or pass it to `bootm_ren`
 

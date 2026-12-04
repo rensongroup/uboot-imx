@@ -11,7 +11,7 @@ tries the Alliance timing. SPL halts if no supported profile matches.
 Inline-ECC builds only include the ISSI profile. SPL does not read or
 program the DRAM SKU fuse.
 
-Both products use the U-Boot control device tree ``imx91-9x9-flux.dts`` and
+Both products use the U-Boot control device tree ``imx91-9x9-renson.dts`` and
 the shared ``imx91_flux.env`` environment. Yocto may supply product-specific
 Linux device trees. Manufacturing sets the FIT configuration through the
 ``fit_conf`` environment variable or the ``bootm_ren`` command argument.
