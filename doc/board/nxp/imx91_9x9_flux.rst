@@ -11,7 +11,16 @@ tries the Alliance timing. SPL halts if no supported profile matches.
 Inline-ECC builds only include the ISSI profile. SPL does not read or
 program the DRAM SKU fuse.
 
-Both products use the U-Boot control device tree ``imx91-9x9-renson.dts`` and
-the shared ``imx91_flux.env`` environment. Yocto may supply product-specific
-Linux device trees. Manufacturing sets the FIT configuration through the
-``fit_conf`` environment variable or the ``bootm_ren`` command argument.
+Both products build U-Boot through Yocto and share the ``imx91_flux.env``
+environment. Standalone builds are not supported. Before configuring U-Boot,
+the ``u-boot-imx_%.bbappend`` recipe in ``meta-rel-arm`` replaces the in-tree
+``imx91-9x9-renson.dts`` stub with the board DTS and its companion includes.
+The Yocto board DTS supplies the DP83825 RMII mode, pinmux and reference clock
+settings used for factory network boot.
+
+The base defconfig enables AHAB, FIT support and ``bootm_ren`` so the factory
+NFS boot command does not depend on Yocto fragments for those options.
+
+Yocto may supply separate product-specific Linux device trees. Manufacturing
+sets the FIT configuration through the ``fit_conf`` environment variable or
+the ``bootm_ren`` command argument.
